@@ -186,7 +186,7 @@ See [`examples/tutorial.ipynb`](examples/tutorial.ipynb) for a self-contained sy
 ## Authors
 - Chechekhin Vadim
 - Chechekhina Elizaveta
-- Anatolii Larkin
+- Larkin Anatolii
 - Chernyavskaya Ekaterina
 - Ishtuganova Valeria
 - Shchepotin Roman
