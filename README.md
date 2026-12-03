@@ -184,8 +184,15 @@ See [`examples/tutorial.ipynb`](examples/tutorial.ipynb) for a self-contained sy
 - [`dynasty.plot_activity_embedding`](src/dynasty/plotting.py): score overlay on an AnnData embedding.
 
 ## Authors
+- Chechekhin Vadim
+- Chechekhina Elizaveta
+- Anatolii Larkin
+- Chernyavskaya Ekaterina
+- Ishtuganova Valeria
+- Shchepotin Roman
+- Panfilov Stepan
 
-John Doe; Jane Doe.
+Done at BHT26
 
 ## License
 
