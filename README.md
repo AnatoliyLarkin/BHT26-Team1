@@ -82,6 +82,62 @@ Important parameters:
 | `min_n` | `5` | Minimum retained target genes per regulator. |
 | `key_added` | `None` | Optional prefix for storing outputs in `adata.obsm`. |
 
+### Alternative single-cell methods
+
+Select one of `"Ridge"`, `"GeneralTF"` or `"AutoTF"` with `methods` in
+`score_sc`. The default is Ridge. The original positional parameters are
+available for existing calls.
+
+```python
+from dynasty import score_sc
+
+results = score_sc(
+    adata,
+    net,
+    weight="w_base",
+    counts_layer="counts",
+    methods=["GeneralTF", "AutoTF"],
+)
+general_scores, _ = results["GeneralTF"]
+auto_scores, _ = results["AutoTF"]
+```
+
+A single method returns `(estimate, pvalue)`. Multiple methods return a
+dictionary of these pairs, ordered as requested. Estimates are DataFrames with
+cells in input order and transcription factors as columns. GeneralTF and AutoTF
+return missing values in the p-value matrix. With `key_added="tf"`, single
+results use `adata.obsm["tf_est"]` and `adata.obsm["tf_pval"]`. Multiple
+results include the method name, for example `adata.obsm["tf_AutoTF_est"]`.
+
+GeneralTF estimates activity from signed target-gene residuals against a
+reference subset. AutoTF combines calibrated Ridge and GeneralTF scores with
+expression of the regulator and its neighbors. The standard AutoTF uses the
+frozen mixture weights from the PBMC benchmark. The usable channels can vary
+by cell and factor. Unsupported scores are missing.
+
+- Use raw integer UMI counts for alternatives. With no `counts_layer` supplied,
+  they look for `adata.layers["counts"]`, then use `adata.X`.
+- Supply `general_net` with `source`, `target` and `weight` columns when
+  GeneralTF uses a separate signed network. It uses `net` by default.
+- Supply `reference_mask` as a boolean array in cell order or a boolean Series
+  indexed by cell ID to reproduce a particular reference. The default chooses
+  a deterministic reference from the cells with recorded RNA. A reference
+  needs at least 12 cells with RNA.
+- Pass `tfs` to select columns and set their order. Named factors with
+  insufficient data retain missing estimates. With no selection, alternative
+  matrices omit columns that lack an estimate in every cell.
+- For AutoTF, a log-normalized matrix can be selected with `layer`. It can
+  also use Scanpy's log-normalized `adata.X` alongside a counts layer.
+  Otherwise it computes `log1p` of counts per 10,000. With smoothing enabled
+  and no supplied connectivity graph, install `pip install ".[alternatives]"`
+  to construct RNA neighbors.
+
+To reproduce the PBMC Ultima benchmark, use the same raw counts, saved
+normalized expression and connectivity graph, the original reference mask,
+and the same two networks. The team's network and `w_base` are used for Ridge,
+and the signed CollecTRI prior is passed as `general_net`. Set `batch_size=256`
+to match the benchmark run.
+
 ### Bulk input: `score_bulk`
 
 `score_bulk(data, net, ...)` expects a `pandas.DataFrame` of contrast statistics, with contrasts in rows and genes in columns. Values can be log fold changes, Wald statistics, or another signed gene-level contrast statistic. An optional `expr_mat` DataFrame (samples × genes) can be supplied to calculate expression-derived edge weights.

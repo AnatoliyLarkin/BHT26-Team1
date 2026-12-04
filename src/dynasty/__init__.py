@@ -1,6 +1,7 @@
 """DYNASTY: transcription-factor activity scoring for single-cell and bulk RNA-seq."""
 
-from .scoring import score_bulk, score_sc
+from .alternatives import score_sc
+from .scoring import score_bulk
 from .plotting import plot_activity_heatmap, plot_activity_embedding
 
 __all__ = [

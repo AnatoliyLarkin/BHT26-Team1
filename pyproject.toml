@@ -30,6 +30,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+alternatives = ["scikit-learn>=1.2"]
 plots = ["matplotlib>=3.7"]
 tutorial = ["matplotlib>=3.7", "scanpy>=1.9", "jupyter>=1.0"]
 
